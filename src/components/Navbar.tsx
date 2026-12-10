@@ -1,0 +1,30 @@
+import Link from "next/link";
+import { auth, signOut } from "@/lib/auth";
+
+export default async function Navbar() {
+  const session = await auth();
+
+  return (
+    <nav className="bg-white border-b border-gray-200 px-6 py-4 flex items-center justify-between">
+      <Link href="/" className="text-xl font-bold text-blue-600 tracking-tight">DocuMind AI</Link>
+      <div className="flex items-center gap-6">
+        {session?.user ? (
+          <>
+            <Link href="/documents" className="text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Documents</Link>
+            <Link href="/chat" className="text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Chat</Link>
+            <div className="h-4 w-px bg-gray-300"></div>
+            <span className="text-sm text-gray-500">{session.user.name}</span>
+            <form action={async () => {
+              "use server";
+              await signOut();
+            }}>
+              <button className="text-sm font-medium text-red-600 hover:text-red-700 transition-colors">Sign Out</button>
+            </form>
+          </>
+        ) : (
+          <Link href="/api/auth/signin" className="text-sm font-medium text-blue-600 hover:text-blue-800 transition-colors">Sign In</Link>
+        )}
+      </div>
+    </nav>
+  );
+}
