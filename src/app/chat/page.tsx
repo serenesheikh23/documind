@@ -40,7 +40,7 @@ export default function ChatPage() {
         content: data.answer, 
         citations: data.citations 
       }]);
-    } catch (err) {
+    } catch {
       setMessages((prev) => [...prev, { role: "assistant", content: "Sorry, something went wrong." }]);
     } finally {
       setLoading(false);
