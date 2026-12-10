@@ -10,6 +10,17 @@ jobs:
   build:
     runs-on: ubuntu-latest
 
+    env:
+      # Dummy values for CI. Tests don't make real API calls.
+      DATABASE_URL: "postgres://dummy:dummy@localhost:5432/dummy"
+      GEMINI_API_KEY: "dummy-gemini-api-key"
+      GEMINI_EMBED_MODEL: "gemini-embedding-001"
+      GEMINI_CHAT_MODEL: "gemini-3.5-flash-lite"
+      EMBED_DIMENSIONS: "768"
+      AUTH_SECRET: "dummy-auth-secret-for-ci-builds"
+      AUTH_GITHUB_ID: "dummy-github-id"
+      AUTH_GITHUB_SECRET: "dummy-github-secret"
+
     steps:
     - uses: actions/checkout@v4
     
