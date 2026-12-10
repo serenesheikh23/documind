@@ -24,6 +24,7 @@ export default function DocumentsPage() {
   };
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     loadDocs();
   }, []);
 
@@ -38,6 +39,7 @@ export default function DocumentsPage() {
     await fetch("/api/documents", { method: "POST", body: formData });
     setUploading(false);
     if (fileRef.current) fileRef.current.value = "";
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     loadDocs();
   };
 
