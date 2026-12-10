@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useRef, useEffect } from "react";
+import ReactMarkdown from "react-markdown";
 
 type Citation = { number: number; title: string; chunkId: string };
 type Message = { role: "user" | "assistant"; content: string; citations?: Citation[] };
@@ -58,17 +59,23 @@ export default function ChatPage() {
         
         {messages.map((msg, i) => (
           <div key={i} className={`flex flex-col ${msg.role === "user" ? "items-end" : "items-start"}`}>
-            <div className={`max-w-[80%] rounded-lg px-4 py-2 ${
-              msg.role === "user" ? "bg-blue-600 text-white" : "bg-gray-100 text-gray-900"
+            <div className={`max-w-[85%] rounded-lg px-4 py-3 ${
+              msg.role === "user" ? "bg-blue-600 text-white" : "bg-gray-50 text-gray-900 border border-gray-100"
             }`}>
-              <p className="whitespace-pre-wrap text-sm leading-relaxed">{msg.content}</p>
+              {msg.role === "user" ? (
+                <p className="whitespace-pre-wrap text-sm leading-relaxed">{msg.content}</p>
+              ) : (
+                <div className="prose prose-sm max-w-none prose-p:leading-relaxed prose-pre:bg-gray-100 prose-pre:text-gray-900">
+                  <ReactMarkdown>{msg.content}</ReactMarkdown>
+                </div>
+              )}
             </div>
             
             {msg.citations && msg.citations.length > 0 && (
-              <div className="mt-2 flex flex-wrap gap-2 max-w-[80%]">
+              <div className="mt-2 flex flex-wrap gap-2 max-w-[85%]">
                 {msg.citations.map((c) => (
-                  <span key={c.number} className="inline-flex items-center gap-1 text-xs bg-gray-50 text-gray-600 border border-gray-200 px-2 py-1 rounded-md">
-                    <span className="font-bold text-blue-600">[{c.number}]</span> {c.title}
+                  <span key={c.number} className="inline-flex items-center gap-1.5 text-xs font-medium bg-blue-50 text-blue-700 border border-blue-100 px-2.5 py-1 rounded-md">
+                    <span className="font-bold">[{c.number}]</span> {c.title}
                   </span>
                 ))}
               </div>
@@ -78,7 +85,7 @@ export default function ChatPage() {
         
         {loading && (
           <div className="flex items-start">
-            <div className="bg-gray-100 text-gray-500 rounded-lg px-4 py-2 text-sm animate-pulse">
+            <div className="bg-gray-50 text-gray-500 rounded-lg px-4 py-3 text-sm animate-pulse border border-gray-100">
               Searching documents...
             </div>
           </div>
@@ -93,13 +100,13 @@ export default function ChatPage() {
             value={input}
             onChange={(e) => setInput(e.target.value)}
             placeholder="Ask a question..."
-            className="flex-1 border border-gray-300 rounded-md px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className="flex-1 border border-gray-300 rounded-md px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 shadow-sm"
             disabled={loading}
           />
           <button
             type="submit"
             disabled={loading || !input.trim()}
-            className="bg-blue-600 text-white px-6 py-2 rounded-md hover:bg-blue-700 disabled:opacity-50 text-sm font-medium transition-colors"
+            className="bg-blue-600 text-white px-6 py-3 rounded-md hover:bg-blue-700 disabled:opacity-50 text-sm font-medium transition-colors shadow-sm"
           >
             Send
           </button>
